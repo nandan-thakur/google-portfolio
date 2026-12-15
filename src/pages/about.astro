@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profileData, EMAIL } from '../data/profile';
+
+const title = 'About Nandan Thakur — Software Engineer III, Agentic AI (Bengaluru)';
+const description =
+  'About Nandan Thakur: Software Engineer III at American Express in Bengaluru, nearly 8 years across Amex, Thomson Reuters and Mphasis. Agentic AI, distributed systems, Java/React.';
+---
+
+<BaseLayout title={title} description={description} path="/about/">
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href="/" class="hover:underline">Home</a> / About</nav>
+    <h1 class="mt-3 text-3xl font-medium text-[#202124]">About Nandan Thakur</h1>
+    <p class="mt-4 leading-relaxed text-[#3c4043]">{profileData.summary}</p>
+    <p class="mt-4 leading-relaxed text-[#3c4043]">
+      Based in Bengaluru, India, and open to remote and hybrid roles. Specializes in
+      production-grade agentic AI (LangGraph multi-agent orchestration, MCP tool calling,
+      RAG, LLM evaluations), distributed event-driven systems in Java, and full-stack
+      product engineering with React and TypeScript.
+    </p>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Career at a glance</h2>
+    <ul class="mt-3 list-disc space-y-1 pl-5 text-[#3c4043]">
+      <li>American Express — Software Engineer III, Jul 2025 – present</li>
+      <li>Thomson Reuters — Software Engineer, Jul 2022 – Jun 2025</li>
+      <li>Mphasis — Software Engineer (SAGE Lab), Jan 2019 – Jul 2022</li>
+      <li>B.Tech Computer Science & Engineering, IIMT College of Engineering (2013–2017)</li>
+    </ul>
+    <p class="mt-3 text-sm"><a href="/experience/" class="text-[#1a73e8] hover:underline">Full experience →</a></p>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Achievements</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-[#3c4043]">
+      {profileData.achievements.map((a) => <li>{a}</li>)}
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Hackathons & recognition</h2>
+    <ul class="mt-3 list-disc space-y-1 pl-5 text-[#3c4043]">
+      {profileData.certifications.map((c) => (
+        <li>{c.name} — {c.issuer}, {c.date}</li>
+      ))}
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Core skills</h2>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {profileData.skills.map((s) => (
+        <img src={s.badgeUrl} alt={`${s.name} — ${s.category}`} class="h-6 rounded-sm" loading="lazy" />
+      ))}
+    </div>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Get in touch</h2>
+    <p class="mt-3 text-[#3c4043]">
+      Résumé: <a href="/resume.pdf" download class="text-[#1a73e8] hover:underline">download PDF</a> ·
+      Email: <a href={`mailto:${EMAIL}`} class="text-[#1a73e8] hover:underline">{EMAIL}</a> ·
+      <a href="https://linkedin.com/in/nandan-thakur" target="_blank" rel="noopener noreferrer" class="text-[#1a73e8] hover:underline"> LinkedIn</a> ·
+      <a href="https://github.com/nandan-thakur" target="_blank" rel="noopener noreferrer" class="text-[#1a73e8] hover:underline"> GitHub</a>
+    </p>
+  </article>
+</BaseLayout>

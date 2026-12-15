@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudies, SITE_URL, profileData } from '../../data/profile';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { study: c } }));
+}
+
+const { study } = Astro.props;
+const title = `${study.title} | Nandan Thakur`;
+const description = study.summary.slice(0, 160);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects/` },
+    { '@type': 'ListItem', position: 3, name: study.title, item: `${SITE_URL}/projects/${study.slug}/` },
+  ],
+};
+
+const others = caseStudies.filter((c) => c.slug !== study.slug);
+---
+
+<BaseLayout title={title} description={description} path={`/projects/${study.slug}/`} schema={breadcrumbSchema}>
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]">
+      <a href="/" class="hover:underline">Home</a> / <a href="/projects/" class="hover:underline">Projects</a> / {study.title}
+    </nav>
+    <h1 class="mt-3 text-3xl font-medium text-[#202124]">{study.title}</h1>
+    <p class="mt-2 text-[#1a73e8]">{study.company} · {study.period}</p>
+
+    <div class="mt-6 grid grid-cols-3 gap-4">
+      {study.metrics.map((m) => (
+        <div class="rounded-lg bg-[#f8f9fa] p-4 text-center">
+          <p class="text-xl font-medium text-[#202124]">{m.value}</p>
+          <p class="mt-1 text-xs text-[#70757a]">{m.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-6 leading-relaxed text-[#3c4043]">{study.summary}</p>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">The problem</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-[#3c4043]">
+      {study.problem.map((p) => <li>{p}</li>)}
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Architecture & approach</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-[#3c4043]">
+      {study.architecture.map((a) => <li>{a}</li>)}
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Outcome</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-[#3c4043]">
+      {study.outcome.map((o) => <li>{o}</li>)}
+    </ul>
+
+    <p class="mt-8 text-sm text-[#70757a]"><span class="font-medium text-[#3c4043]">Stack:</span> {study.stack.join(' · ')}</p>
+
+    <h2 class="mt-12 text-lg font-medium text-[#202124]">More case studies</h2>
+    <ul class="mt-3 space-y-2 text-sm">
+      {others.map((o) => (
+        <li><a href={`/projects/${o.slug}/`} class="text-[#1a73e8] hover:underline">{o.title}</a></li>
+      ))}
+    </ul>
+
+    <p class="mt-8 text-sm text-[#5f6368]">
+      By {profileData.name}, {profileData.titles.join(' · ')} —{' '}
+      <a href="/contact/" class="text-[#1a73e8] hover:underline">get in touch</a> or{' '}
+      <a href="/resume.pdf" download class="text-[#1a73e8] hover:underline">download résumé (PDF)</a>.
+    </p>
+  </article>
+</BaseLayout>

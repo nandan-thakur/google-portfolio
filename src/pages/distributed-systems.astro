@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { caseStudies, EMAIL } from '../data/profile';
+
+const title = 'Distributed Systems Engineer — Java, Event-Driven | Nandan Thakur';
+const description =
+  'Distributed systems engineer (Bengaluru, remote-open): event-driven Java pipelines at 160K+ files/day, RabbitMQ DLQs, idempotent updates; 5,000+ legal documents/day at Thomson Reuters.';
+const related = caseStudies.filter((c) => c.slug.includes('westlaw') || c.slug.includes('conversational'));
+---
+
+<BaseLayout title={title} description={description} path="/distributed-systems/">
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href="/" class="hover:underline">Home</a> / Distributed Systems</nav>
+    <h1 class="mt-3 text-3xl font-medium text-[#202124]">Distributed Systems & Event-Driven Architecture</h1>
+    <p class="mt-4 leading-relaxed text-[#3c4043]">
+      Nearly 8 years building distributed, event-driven enterprise platforms in Java —
+      Spring Boot and Vert.x services with asynchronous pipelines, exponential-backoff retries,
+      dead-letter queues and idempotent downstream updates. Highlights: 160K+ data files/day
+      (90 events/sec peak) at American Express, and 5,000+ legal documents/day across 20+
+      microservices at Thomson Reuters with failures below 5%.
+    </p>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Patterns I apply</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-[#3c4043]">
+      <li><strong>Asynchronous, event-driven pipelines</strong> (RabbitMQ) with retries, DLQs and idempotency keys.</li>
+      <li><strong>Microservices architecture & modernization</strong> — owned system design and roadmap for a Thymeleaf-to-React migration serving 50+ editors.</li>
+      <li><strong>Fault tolerance by design:</strong> backoff, circuit isolation between stages, rejection-rate tuning (XSLT pipeline → &lt;20% rejection).</li>
+      <li><strong>Search & data:</strong> Elasticsearch/OpenSearch, PostgreSQL/pgvector, MongoDB, Redis.</li>
+      <li><strong>Delivery:</strong> Docker, GitHub Actions/Jenkins CI/CD, Playwright end-to-end automation (manual regression 50% → 10%).</li>
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Case studies</h2>
+    <ul class="mt-3 space-y-4">
+      {related.map((c) => (
+        <li class="rounded-lg border border-gray-200 p-5">
+          <a href={`/projects/${c.slug}/`} class="font-medium text-[#1a73e8] hover:underline">{c.title}</a>
+          <p class="mt-1 text-sm text-[#4d5156]">{c.summary}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-10 text-xl font-medium text-[#202124]">Hiring a distributed systems engineer?</h2>
+    <p class="mt-3 text-[#3c4043]">
+      Bengaluru-based, open to remote/hybrid roles.
+      <a href="/resume.pdf" download class="text-[#1a73e8] hover:underline"> Download résumé</a> or
+      <a href={`mailto:${EMAIL}`} class="text-[#1a73e8] hover:underline"> email me</a> ·
+      see <a href="/experience/" class="text-[#1a73e8] hover:underline">full experience</a>.
+    </p>
+  </article>
+</BaseLayout>

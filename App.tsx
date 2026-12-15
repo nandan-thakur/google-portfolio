@@ -275,7 +275,8 @@ const App: React.FC = () => {
                           const newValue = !skipHomepage;
                           setSkipHomepage(newValue);
                           localStorage.setItem('skipHomepage', newValue.toString());
-                          if (newValue && appState === AppState.HOME) {
+                          const currentState = appState as AppState;
+                          if (newValue && currentState === AppState.HOME) {
                             setSearchValue(TARGET_SEARCH);
                             setAppState(AppState.RESULTS);
                           }
@@ -761,7 +762,8 @@ const App: React.FC = () => {
                           const newValue = !skipHomepage;
                           setSkipHomepage(newValue);
                           localStorage.setItem('skipHomepage', newValue.toString());
-                          if (newValue && appState === AppState.HOME) {
+                          const currentState = appState as AppState;
+                          if (newValue && currentState === AppState.HOME) {
                             setSearchValue(TARGET_SEARCH);
                             setAppState(AppState.RESULTS);
                           }

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GooglePlayground from '../islands/GooglePlayground';
+import { profileData, EMAIL } from '../data/profile';
+
+const title = 'Nandan Thakur — Software Engineer III | Agentic AI | Distributed Systems';
+const description =
+  'Nandan Thakur, Software Engineer III at American Express (Bengaluru). Multi-agent LLM systems with LangGraph, MCP and RAG; Java services processing 160K+ files daily.';
+---
+
+<BaseLayout title={title} description={description} path="/">
+  <!-- Prerendered, crawlable hero: real content in HTML before any JS runs -->
+  <section class="mx-auto max-w-4xl px-4 pb-4 pt-12 text-center">
+    <h1 class="text-4xl font-medium text-[#202124] md:text-5xl">
+      Nandan Thakur
+    </h1>
+    <p class="mt-3 text-lg text-[#3c4043]">
+      Software Engineer III · Agentic AI · Distributed Systems · Full-Stack Engineering
+    </p>
+    <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-[#4d5156]">{profileData.summary}</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/agentic-ai/" class="rounded bg-[#1a73e8] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1557b0]">
+        Agentic AI work
+      </a>
+      <a href="/projects/" class="rounded border border-[#dadce0] px-5 py-2.5 text-sm font-medium text-[#1a73e8] hover:bg-[#f1f3f4]">
+        Project case studies
+      </a>
+      <a href="/resume.pdf" download class="rounded border border-[#dadce0] px-5 py-2.5 text-sm font-medium text-[#1a73e8] hover:bg-[#f1f3f4]">
+        Résumé (PDF)
+      </a>
+      <a href={`mailto:${EMAIL}`} class="rounded border border-[#dadce0] px-5 py-2.5 text-sm font-medium text-[#1a73e8] hover:bg-[#f1f3f4]">
+        Email me
+      </a>
+    </div>
+    <p class="mt-4 text-sm text-[#70757a]">
+      Bengaluru, India · nearly 8 years across American Express, Thomson Reuters and Mphasis · open to remote/hybrid roles
+    </p>
+  </section>
+
+  <!-- Interactive Google-parody portfolio (React island, client-only) -->
+  <section aria-label="Interactive portfolio playground" class="mx-auto max-w-6xl px-4 pb-6">
+    <h2 class="pb-2 text-center text-sm font-medium uppercase tracking-wide text-[#70757a]">
+      Interactive playground — the portfolio, styled as a search engine
+    </h2>
+    <div class="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
+      <GooglePlayground client:only="react" />
+    </div>
+    <noscript>
+      <p class="mt-4 text-center text-sm text-[#5f6368]">
+        Enable JavaScript for the interactive playground, or browse the
+        <a href="/about/" class="text-[#1a73e8] underline">about</a>,
+        <a href="/experience/" class="text-[#1a73e8] underline">experience</a> and
+        <a href="/projects/" class="text-[#1a73e8] underline">project case studies</a> pages instead.
+      </p>
+    </noscript>
+  </section>
+
+  <!-- Crawlable quick facts -->
+  <section class="mx-auto grid max-w-6xl gap-4 px-4 py-8 md:grid-cols-3" aria-label="Highlights">
+    <article class="rounded-lg border border-gray-200 p-5">
+      <h2 class="font-medium text-[#202124]">Agentic AI at American Express</h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#4d5156]">
+        Production multi-agent assistant with LangGraph, FastMCP and 10+ MCP tools — 8 subagents,
+        RAG with Langfuse evaluations, human-in-the-loop approvals. Setup workflow: 60+ minutes → under 10.
+      </p>
+      <a href="/agentic-ai/" class="mt-3 inline-block text-sm text-[#1a73e8] hover:underline">Explore agentic AI work →</a>
+    </article>
+    <article class="rounded-lg border border-gray-200 p-5">
+      <h2 class="font-medium text-[#202124]">Distributed, event-driven systems</h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#4d5156]">
+        Java/Spring Boot/Vert.x pipelines processing 160K+ files daily (90 events/sec peak) with DLQs
+        and idempotent updates; 5,000+ legal documents/day at Thomson Reuters.
+      </p>
+      <a href="/distributed-systems/" class="mt-3 inline-block text-sm text-[#1a73e8] hover:underline">Distributed systems →</a>
+    </article>
+    <article class="rounded-lg border border-gray-200 p-5">
+      <h2 class="font-medium text-[#202124]">Nearly 8 years, three companies</h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#4d5156]">
+        American Express (2025–present) · Thomson Reuters (2022–2025) · Mphasis (2019–2022) —
+        fintech, legal tech and enterprise automation, Bengaluru-based.
+      </p>
+      <a href="/experience/" class="mt-3 inline-block text-sm text-[#1a73e8] hover:underline">Full experience →</a>
+    </article>
+  </section>
+</BaseLayout>

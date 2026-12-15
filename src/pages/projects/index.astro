@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudies } from '../../data/profile';
+
+const title = 'Projects & Case Studies — Nandan Thakur, Software Engineer III';
+const description =
+  'Project case studies by Nandan Thakur: LangGraph multi-agent assistant and NL2SQL guardrails at American Express, Westlaw ingestion at Thomson Reuters, FHIR telehealth at Mphasis.';
+---
+
+<BaseLayout title={title} description={description} path="/projects/">
+  <article class="mx-auto max-w-4xl px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href="/" class="hover:underline">Home</a> / Projects</nav>
+    <h1 class="mt-3 text-3xl font-medium text-[#202124]">Projects & case studies</h1>
+    <p class="mt-3 text-[#5f6368]">Selected production work — architecture, scale and measurable outcomes.</p>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {caseStudies.map((c) => (
+        <article class="rounded-lg border border-gray-200 p-6">
+          <p class="text-sm text-[#70757a]">{c.company} · {c.period}</p>
+          <h2 class="mt-1 text-lg font-medium text-[#202124]">
+            <a href={`/projects/${c.slug}/`} class="text-[#1a73e8] hover:underline">{c.title}</a>
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#4d5156]">{c.summary}</p>
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+            {c.metrics.slice(0, 3).map((m) => (
+              <span class="text-sm"><strong class="text-[#202124]">{m.value}</strong> <span class="text-[#70757a]">{m.label}</span></span>
+            ))}
+          </div>
+          <p class="mt-4 text-xs text-[#70757a]">{c.stack.join(' · ')}</p>
+        </article>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

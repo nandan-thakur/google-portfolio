@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experience } from '../data/profile';
+
+const title = 'Experience — Nandan Thakur, Software Engineer III (Bengaluru)';
+const description =
+  'Work experience of Nandan Thakur: Software Engineer III at American Express, previously Thomson Reuters and Mphasis. Agentic AI, distributed systems, Java/React — Bengaluru, remote-open.';
+---
+
+<BaseLayout title={title} description={description} path="/experience/">
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href="/" class="hover:underline">Home</a> / Experience</nav>
+    <h1 class="mt-3 text-3xl font-medium text-[#202124]">Experience</h1>
+    <p class="mt-3 text-[#5f6368]">
+      Nearly 8 years across fintech, legal tech and enterprise platforms. Bengaluru-based,
+      open to remote and hybrid roles.
+    </p>
+
+    {experience.map((job) => (
+      <section class="mt-10 border-t border-gray-200 pt-8 first:border-t-0 first:pt-8">
+        <h2 class="text-xl font-medium text-[#202124]">{job.role}</h2>
+        <p class="mt-1 text-[#1a73e8]">{job.company} · {job.period}</p>
+        <p class="text-sm text-[#5f6368]">{job.team} · {job.location}</p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#3c4043]">
+          {job.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="mt-4 text-sm text-[#70757a]"><span class="font-medium text-[#3c4043]">Stack:</span> {job.stack.join(' · ')}</p>
+      </section>
+    ))}
+
+    <section class="mt-12 rounded-lg bg-[#f8f9fa] p-6">
+      <h2 class="text-lg font-medium text-[#202124]">Looking for your next platform engineer?</h2>
+      <p class="mt-2 text-sm text-[#4d5156]">
+        <a href="/agentic-ai/" class="text-[#1a73e8] hover:underline">Agentic AI</a> ·
+        <a href="/distributed-systems/" class="text-[#1a73e8] hover:underline"> Distributed systems</a> ·
+        <a href="/projects/" class="text-[#1a73e8] hover:underline"> Case studies</a> ·
+        <a href="/contact/" class="text-[#1a73e8] hover:underline"> Contact</a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>

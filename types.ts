@@ -7,7 +7,7 @@ export interface SocialLink {
 export interface Skill {
   name: string;
   badgeUrl: string;
-  category: 'Language' | 'Framework' | 'Database' | 'DevOps' | 'Tool';
+  category: 'Language' | 'Framework' | 'Database' | 'DevOps' | 'Tool' | 'AI' | 'Cloud' | 'Messaging';
 }
 
 export interface Project {
@@ -106,4 +106,7 @@ export interface ProfileData {
     };
   };
   images: ImageItem[];
+  // Legacy optional sections referenced by unreachable tabs in App.tsx
+  videos?: VideoItem[];
+  articles?: ArticleItem[];
 }
