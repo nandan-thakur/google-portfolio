@@ -218,14 +218,14 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ data, images = [
                      <span className="font-bold min-w-[100px]">Location:</span>
                      <span>{data.location}</span>
                   </div>
-                  <div className="flex">
-                     <span className="font-bold min-w-[100px]">Experience:</span>
-                     <span>7+ Years</span>
-                  </div>
-                  <div className="flex">
-                     <span className="font-bold min-w-[100px]">Key Skills:</span>
-                     <span>Microservices, Microfrontend, System Design, Data Structures and Algorithm</span>
-                  </div>
+                   <div className="flex">
+                      <span className="font-bold min-w-[100px]">Experience:</span>
+                      <span>Nearly 8 Years</span>
+                   </div>
+                   <div className="flex">
+                      <span className="font-bold min-w-[100px]">Key Skills:</span>
+                      <span>Agentic AI (LangGraph/MCP/RAG), Distributed Systems, Java/Spring Boot, React/TypeScript</span>
+                   </div>
                </div>
 
                {/* Professional Certifications */}
