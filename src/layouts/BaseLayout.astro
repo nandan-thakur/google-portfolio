@@ -93,29 +93,33 @@ const nav = [
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body class="bg-white text-[#202124] antialiased">
-    <header class="border-b border-gray-200 bg-white">
-      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm" aria-label="Primary">
-        <a href={withBase('/')} class="text-base font-medium text-[#202124] hover:text-[#1a73e8]">{profileData.name}</a>
-        <span class="hidden text-gray-400 lg:inline">Software Engineer III · Agentic AI · Bengaluru</span>
-        <span class="ms-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+    <header class="sticky top-0 z-40 border-b border-[#dadce0] bg-white">
+      <div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <div class="flex h-14 items-center gap-4">
+          <a href={withBase('/')} class="shrink-0 text-lg font-medium tracking-tight text-[#202124] hover:text-[#1a73e8]">{profileData.name}</a>
+          <span class="hidden truncate text-xs text-[#5f6368] md:block">Software Engineer III · Agentic AI · Bengaluru</span>
+          <nav class="ms-auto hidden items-center gap-0.5 text-sm md:flex" aria-label="Primary">
+            {nav.slice(1).map((item) => (
+              <a href={withBase(item.href)} class="rounded px-2.5 py-1.5 text-[#3c4043] hover:bg-[#f1f3f4] hover:text-[#1a73e8]">{item.label}</a>
+            ))}
+            <a href={withBase('/resume.pdf')} download class="ms-2 rounded bg-[#1a73e8] px-3.5 py-1.5 font-medium text-white hover:bg-[#1557b0]">
+              Résumé
+            </a>
+          </nav>
+        </div>
+        <nav class="-mx-1 flex h-10 items-center gap-0.5 overflow-x-auto text-sm [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden" aria-label="Primary mobile">
           {nav.slice(1).map((item) => (
-            <a href={withBase(item.href)} class="text-[#3c4043] hover:text-[#1a73e8] hover:underline">{item.label}</a>
+            <a href={withBase(item.href)} class="shrink-0 rounded px-2.5 py-1.5 text-[#3c4043]">{item.label}</a>
           ))}
-          <a
-            href={withBase('/resume.pdf')}
-            class="rounded bg-[#1a73e8] px-3 py-1.5 font-medium text-white hover:bg-[#1557b0]"
-            download
-          >
-            Download résumé
-          </a>
-        </span>
-      </nav>
+          <a href={withBase('/resume.pdf')} download class="ms-1 shrink-0 rounded bg-[#1a73e8] px-3 py-1 font-medium text-white">Résumé</a>
+        </nav>
+      </div>
     </header>
 
     <main><slot /></main>
 
     <footer class="mt-16 border-t border-gray-200 bg-[#f8f9fa]">
-      <div class="mx-auto max-w-6xl px-4 py-10">
+      <div class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="text-lg font-medium text-[#202124]">Interested in working together?</p>

@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://nandan-thakur.github.io',
   base: '/google-portfolio/',
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/review') })],
   vite: {
     plugins: [tailwindcss()],
   },
