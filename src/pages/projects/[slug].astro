@@ -1,7 +1,7 @@
 ---
 import { withBase } from '../../lib/base';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { caseStudies, SITE_URL, siteUrl, profileData } from '../../data/profile';
+import { caseStudies, siteUrl, profileData } from '../../data/profile';
 
 export function getStaticPaths() {
   return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { study: c } }));

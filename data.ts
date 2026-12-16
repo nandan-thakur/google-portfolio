@@ -1,4 +1,5 @@
 import { ProfileData } from './types';
+import { withBase } from './src/lib/base';
 
 export const profileData: ProfileData = {
   name: "Nandan Thakur",
