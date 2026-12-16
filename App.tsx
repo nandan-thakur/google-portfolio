@@ -9,6 +9,7 @@ import { ImageViewer } from './components/ImageViewer';
 import { profileData } from './data';
 import { ImageItem, ProjectItem } from './types';
 import { ANALYTICS_EVENTS } from './analytics';
+import { withBase } from './src/lib/base';
 
 // Google Apps configuration with sprite positions (adding 103px to each position)
 const GOOGLE_APPS = [
@@ -425,7 +426,7 @@ const App: React.FC = () => {
                                   />
                                 </svg>
                                 <img
-                                  src="/images/profile.png"
+                                  src={withBase('/images/profile.png')}
                                   alt="Account"
                                   className="absolute inset-[6px] w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover"
                                 />
@@ -507,7 +508,7 @@ const App: React.FC = () => {
                   />
                 </svg>
                 <img
-                  src="/images/profile.png"
+                  src={withBase('/images/profile.png')}
                   alt="Profile"
                   className="absolute inset-[6px] w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover"
                 />
@@ -562,7 +563,7 @@ const App: React.FC = () => {
                           />
                         </svg>
                         <img
-                          src="/images/profile.png"
+                          src={withBase('/images/profile.png')}
                           alt="Profile"
                           className="absolute inset-[8px] w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full object-cover"
                         />
@@ -906,7 +907,7 @@ const App: React.FC = () => {
                                   />
                                 </svg>
                                 <img
-                                  src="/images/profile.png"
+                                  src={withBase('/images/profile.png')}
                                   alt="Account"
                                   className="absolute inset-[6px] w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover"
                                 />
@@ -988,7 +989,7 @@ const App: React.FC = () => {
                   />
                 </svg>
                 <img
-                  src="/images/profile.png"
+                  src={withBase('/images/profile.png')}
                   alt="Profile"
                   className="absolute inset-[6px] w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover"
                 />
@@ -1043,7 +1044,7 @@ const App: React.FC = () => {
                           />
                         </svg>
                         <img
-                          src="/images/profile.png"
+                          src={withBase('/images/profile.png')}
                           alt="Profile"
                           className="absolute inset-[8px] w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full object-cover"
                         />

@@ -1,6 +1,9 @@
 import { ProfileData } from '../../types';
+import { withBase } from '../lib/base';
 
 export const SITE_URL = 'https://nandan-thakur.github.io';
+/** Absolute, base-aware URL for a site path — use for canonical/og/schema URLs. */
+export const siteUrl = (path = '/') => new URL(withBase(path), SITE_URL).toString();
 export const EMAIL = 'nandanthakur.in@gmail.com';
 
 export interface ExperienceItem {

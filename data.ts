@@ -188,31 +188,31 @@ export const profileData: ProfileData = {
   images: [
      {
       title: "First Day at New Job",
-      url: "/images/first-day-at-new-job.jpeg",
+      url: withBase("/images/first-day-at-new-job.jpeg"),
       source: "Amex",
       contextLink: "https://larapush.com"
     },
     {
       title: "Nandan at First Job",
-      url: "/images/my-first-job.jpeg",
+      url: withBase("/images/my-first-job.jpeg"),
       source: "Mphasis",
       contextLink: "https://nandan-thakur.github.io"
     },
     {
       title: "First Job Outing",
-      url: "/images/first-job-outing.jpeg",
+      url: withBase("/images/first-job-outing.jpeg"),
       source: "Chittardurga Trip",
       contextLink: "https://nandan-thakur.github.io"
     },
     {
       title: "At My Second Job",
-      url: "/images/my-second-job.jpeg",
+      url: withBase("/images/my-second-job.jpeg"),
       source: "TR",
       contextLink: "https://nandan-thakur.github.io"
     },
     {
       title: "Nandan on Going to College",
-      url: "/images/me-going-college.png",
+      url: withBase("/images/me-going-college.png"),
       source: "College Days",
       contextLink: "https://nandan-thakur.github.io"
     },

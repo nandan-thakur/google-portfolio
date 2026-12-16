@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { caseStudies } from '../../data/profile';
 
@@ -9,7 +10,7 @@ const description =
 
 <BaseLayout title={title} description={description} path="/projects/">
   <article class="mx-auto max-w-4xl px-4 py-10">
-    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href="/" class="hover:underline">Home</a> / Projects</nav>
+    <nav aria-label="Breadcrumb" class="text-sm text-[#70757a]"><a href={withBase('/')} class="hover:underline">Home</a> / Projects</nav>
     <h1 class="mt-3 text-3xl font-medium text-[#202124]">Projects & case studies</h1>
     <p class="mt-3 text-[#5f6368]">Selected production work — architecture, scale and measurable outcomes.</p>
 
@@ -18,7 +19,7 @@ const description =
         <article class="rounded-lg border border-gray-200 p-6">
           <p class="text-sm text-[#70757a]">{c.company} · {c.period}</p>
           <h2 class="mt-1 text-lg font-medium text-[#202124]">
-            <a href={`/projects/${c.slug}/`} class="text-[#1a73e8] hover:underline">{c.title}</a>
+            <a href={withBase(`/projects/${c.slug}/`)} class="text-[#1a73e8] hover:underline">{c.title}</a>
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-[#4d5156]">{c.summary}</p>
           <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">

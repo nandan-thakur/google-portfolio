@@ -1,5 +1,6 @@
 ---
-import { profileData, SITE_URL, EMAIL } from '../data/profile';
+import { withBase } from '../lib/base';
+import { profileData, SITE_URL, EMAIL, siteUrl } from '../data/profile';
 import '../styles/global.css';
 
 interface Props {
@@ -11,8 +12,8 @@ interface Props {
 }
 
 const { title, description, path = '/', schema, noIndex = false } = Astro.props;
-const canonical = new URL(path, SITE_URL).toString();
-const ogImage = `${SITE_URL}/images/meta.png`;
+const canonical = siteUrl(path);
+const ogImage = siteUrl('/images/meta.png');
 
 const linkedIn = profileData.socials.find((s) => s.name === 'LinkedIn')?.url;
 const github = profileData.socials.find((s) => s.name === 'GitHub')?.url;
@@ -21,7 +22,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profileData.name,
-  url: SITE_URL,
+  url: siteUrl('/'),
   jobTitle: 'Software Engineer III',
   description: profileData.summary,
   email: `mailto:${EMAIL}`,
@@ -61,8 +62,8 @@ const nav = [
     <meta name="author" content={profileData.name} />
     {noIndex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/myicon2.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href={withBase('/myicon2.png')} />
+    <link rel="shortcut icon" href={withBase('/favicon.ico')} />
     <meta name="theme-color" content="#420fe7" />
 
     <meta property="og:type" content="website" />
@@ -94,14 +95,14 @@ const nav = [
   <body class="bg-white text-[#202124] antialiased">
     <header class="border-b border-gray-200 bg-white">
       <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm" aria-label="Primary">
-        <a href="/" class="text-base font-medium text-[#202124] hover:text-[#1a73e8]">{profileData.name}</a>
+        <a href={withBase('/')} class="text-base font-medium text-[#202124] hover:text-[#1a73e8]">{profileData.name}</a>
         <span class="hidden text-gray-400 lg:inline">Software Engineer III · Agentic AI · Bengaluru</span>
         <span class="ms-auto flex flex-wrap items-center gap-x-4 gap-y-2">
           {nav.slice(1).map((item) => (
-            <a href={item.href} class="text-[#3c4043] hover:text-[#1a73e8] hover:underline">{item.label}</a>
+            <a href={withBase(item.href)} class="text-[#3c4043] hover:text-[#1a73e8] hover:underline">{item.label}</a>
           ))}
           <a
-            href="/resume.pdf"
+            href={withBase('/resume.pdf')}
             class="rounded bg-[#1a73e8] px-3 py-1.5 font-medium text-white hover:bg-[#1557b0]"
             download
           >
@@ -121,7 +122,7 @@ const nav = [
             <p class="text-sm text-[#5f6368]">Bengaluru-based · open to remote and hybrid roles · usually replies within a day.</p>
           </div>
           <div class="flex gap-3">
-            <a href="/resume.pdf" download class="rounded border border-[#dadce0] bg-white px-4 py-2 text-sm font-medium text-[#1a73e8] hover:bg-[#f1f3f4]">
+            <a href={withBase('/resume.pdf')} download class="rounded border border-[#dadce0] bg-white px-4 py-2 text-sm font-medium text-[#1a73e8] hover:bg-[#f1f3f4]">
               Download résumé (PDF)
             </a>
             <a href={`mailto:${EMAIL}`} class="rounded bg-[#1a73e8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1557b0]">
@@ -130,7 +131,7 @@ const nav = [
           </div>
         </div>
         <nav class="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-gray-200 pt-5 text-sm text-[#3c4043]" aria-label="Footer">
-          {nav.map((item) => <a href={item.href} class="hover:text-[#1a73e8] hover:underline">{item.label}</a>)}
+          {nav.map((item) => <a href={withBase(item.href)} class="hover:text-[#1a73e8] hover:underline">{item.label}</a>)}
           {linkedIn && <a href={linkedIn} target="_blank" rel="noopener noreferrer" class="hover:text-[#1a73e8] hover:underline">LinkedIn</a>}
           {github && <a href={github} target="_blank" rel="noopener noreferrer" class="hover:text-[#1a73e8] hover:underline">GitHub</a>}
           <span class="ms-auto text-xs text-gray-500">© {new Date().getFullYear()} {profileData.name}</span>

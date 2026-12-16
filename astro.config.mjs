@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://nandan-thakur.github.io',
+  base: '/google-portfolio/',
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
